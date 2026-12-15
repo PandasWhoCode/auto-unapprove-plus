@@ -29,14 +29,19 @@ jobs:
       actions: write
       id-token: write
     steps:
-      - uses: actions/create-github-app-token@v1
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1.12.0
         id: app-token
         with:
           app-id: ${{ vars.REVIEWS_APP_ID }}
           private-key: ${{ secrets.REVIEWS_APP_PRIVATE_KEY }}
 
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           token: ${{ steps.app-token.outputs.token }}
 
@@ -50,14 +55,14 @@ jobs:
 
       - name: Bump version and push tag
         id: bump-version
-        uses: mathieudutour/github-tag-action@v6.2
+        uses: step-security/github-tag-action@dd2b178882cb75cf859679b69df1e5792d8bd8ed # v7.0.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: ${{ github.event.inputs.version }}
 
       - name: Create a GitHub release
         id: create-release
-        uses: ncipollo/release-action@v1
+        uses: step-security/release-action@a0d8e0f90f554c15366ca2c9046bf4090d24adbe # v1.21.0
         with:
           tag: ${{ steps.bump-version.outputs.new_tag }}
           name: Release ${{ steps.bump-version.outputs.new_tag }}
