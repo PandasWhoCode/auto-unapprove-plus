@@ -639,7 +639,7 @@ function globMatches(pattern, file) {
     globCache.set(pattern, globToRegExp(pattern));
   }
   const regex = globCache.get(pattern);
-  return regex !== null && regex.test(file);
+  return regex?.test(file) ?? false;
 }
 
 /**
@@ -677,10 +677,10 @@ function globToRegExp(pattern) {
         if (end + 1 === pattern.length) {
           // A trailing "**" matches everything below the directory, and
           // "dir/**" also matches "dir" itself.
-          regex = i === 0 ? ".*" : regex.slice(0, -1) + "(?:/.*)?";
+          regex = i === 0 ? ".*" : `${regex.slice(0, -1)}(?:/.*)?`;
         } else if (end + 2 === pattern.length && i > 0) {
           // A trailing "dir/**/" only matches "dir" and directories below it.
-          regex = regex.slice(0, -1) + "(?:/(?:.*/)?)?";
+          regex = `${regex.slice(0, -1)}(?:/(?:.*/)?)?`;
           end++;
         } else {
           // "**/" matches zero or more directories; consume its "/".
@@ -792,7 +792,7 @@ function isUserCodeownerForFiles(username, fileOwnersMap, userTeamMemberships) {
       // Team ownership
       if (owner.startsWith(`${team_start_with}`)) {
         const teamName = owner.replace(`${team_start_with}`, "");
-        if (userTeamMemberships && userTeamMemberships.get(teamName)) {
+        if (userTeamMemberships?.get(teamName)) {
           isCodeowner = true;
           ownedFiles.push(filename);
           viaTeams.add(`${team_start_with}${teamName}`);

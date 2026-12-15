@@ -22,6 +22,11 @@ jobs:
       statuses: write
 
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
       - name: Checkout code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -33,10 +38,12 @@ jobs:
       # Report-only: lint findings fail the check but are never fixed or
       # committed back to the branch.
       - name: Super-linter
-        uses: super-linter/super-linter@12150456a73e248bdc94d0794898f94e23127c88 # v7.4.0
+        uses: step-security/super-linter@794bec997bb11fdaffb500e7ff453e2b8b091502 # v9.0.0
         env:
           # To report GitHub Actions status checks
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DEFAULT_BRANCH: main
           FILTER_REGEX_EXCLUDE: dist\/.*|\.github\/workflows\/[^\/]+\.yml|README\.md|github_conf\/.*
-          VALIDATE_JAVASCRIPT_STANDARD: false
+          # Prettier is this repository's formatter; Biome's formatter
+          # conflicts with it (tabs vs. spaces) on every file.
+          VALIDATE_BIOME_FORMAT: false

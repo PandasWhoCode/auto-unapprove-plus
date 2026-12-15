@@ -17,7 +17,7 @@ global.fetch = async (url) => {
   // Parse the URL to determine what to return
   if (url.includes("/files")) {
     const pageMatch = url.match(/page=(\d+)/);
-    const page = pageMatch ? parseInt(pageMatch[1]) : 1;
+    const page = pageMatch ? parseInt(pageMatch[1], 10) : 1;
 
     // Simulate different page sizes
     let files = [];
@@ -37,7 +37,7 @@ global.fetch = async (url) => {
     };
   } else if (url.includes("/reviews")) {
     const pageMatch = url.match(/page=(\d+)/);
-    const page = pageMatch ? parseInt(pageMatch[1]) : 1;
+    const page = pageMatch ? parseInt(pageMatch[1], 10) : 1;
 
     let reviews = [];
     if (page === 1) {
@@ -65,7 +65,7 @@ global.fetch = async (url) => {
     };
   } else if (url.includes("/commits")) {
     const pageMatch = url.match(/page=(\d+)/);
-    const page = pageMatch ? parseInt(pageMatch[1]) : 1;
+    const page = pageMatch ? parseInt(pageMatch[1], 10) : 1;
 
     let commits = [];
     if (page === 1) {

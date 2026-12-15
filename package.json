@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node auto-unapprove.js",
     "test": "bash tests/run-tests.sh",
-    "lint": "eslint . --ext .js,.ts,.json,.jsonc,.json5 --config .github/lint/.eslintrc.yml"
+    "lint": "ESLINT_USE_FLAT_CONFIG=false eslint . --ext .js,.ts,.json,.jsonc,.json5 --config .github/lint/.eslintrc.yml"
   },
   "keywords": [
     "github",
@@ -19,14 +19,11 @@
   ],
   "author": "Rotem Kalman",
   "license": "MIT",
-  "dependencies": {
-    "@actions/core": "^1.10.0"
-  },
   "devDependencies": {
-    "eslint": "^8.57.0",
-    "@typescript-eslint/parser": "^8.34.1",
-    "@typescript-eslint/eslint-plugin": "^8.34.1",
-    "eslint-plugin-jsonc": "^2.10.0",
-    "jsonc-eslint-parser": "^2.4.0"
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
+    "@typescript-eslint/parser": "^8.76.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsonc": "^2.21.1",
+    "jsonc-eslint-parser": "^2.4.2"
   }
 }
