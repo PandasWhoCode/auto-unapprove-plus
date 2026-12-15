@@ -677,10 +677,10 @@ function globToRegExp(pattern) {
         if (end + 1 === pattern.length) {
           // A trailing "**" matches everything below the directory, and
           // "dir/**" also matches "dir" itself.
-          regex = i === 0 ? ".*" : regex.slice(0, -1) + "(?:/.*)?";
+          regex = i === 0 ? ".*" : `${regex.slice(0, -1)}(?:/.*)?`;
         } else if (end + 2 === pattern.length && i > 0) {
           // A trailing "dir/**/" only matches "dir" and directories below it.
-          regex = regex.slice(0, -1) + "(?:/(?:.*/)?)?";
+          regex = `${regex.slice(0, -1)}(?:/(?:.*/)?)?`;
           end++;
         } else {
           // "**/" matches zero or more directories; consume its "/".
