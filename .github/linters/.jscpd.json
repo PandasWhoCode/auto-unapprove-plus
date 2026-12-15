@@ -2,8 +2,5 @@
   "threshold": 0,
   "reporters": ["consoleFull"],
   "absolute": true,
-  "ignore": [
-    "**/node_modules/**",
-    "**/example-workflow.yml"
-  ]
+  "ignore": ["**/node_modules/**", "**/example-workflow.yml"]
 }

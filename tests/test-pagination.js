@@ -58,7 +58,7 @@ function testPaginationLogic() {
     console.log(`📋 Testing: ${testCase.name}`);
 
     // Simulate the pagination logic
-    let allFiles = [];
+    const allFiles = [];
     let page = 1;
     const perPage = 100;
 
@@ -137,7 +137,7 @@ function showRealTestInstructions() {
 
 // Run tests
 console.log("🧪 PAGINATION TEST SUITE\n");
-console.log("=".repeat(50) + "\n");
+console.log(`${"=".repeat(50)}\n`);
 
 testPaginationLogic();
 testUrlConstruction();
